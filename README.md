@@ -41,18 +41,16 @@ npx wrangler secret put OWNER_EMAIL
 
 推送到 `main` 後，GitHub Actions 會平行執行兩項部署。Pages 工作建置前端並發布 `dist/`。Worker 工作使用 repository secret `CLOUDFLARE_API_TOKEN` 套用 D1 migrations，成功後部署 MCP Worker。也可以在 Actions 選擇「Deploy Story Bank Pages and Worker」手動執行。
 
-將下列網址換成實際 Worker 網址，在公司電腦終端機擇一執行：
+### 公司電腦安裝 Codex 整合
 
-```sh
-codex mcp add story-bank --url https://YOUR-WORKER.workers.dev/mcp
-codex mcp login story-bank
-```
+1. 確認公司電腦的終端機可以執行 `codex --version`。
+2. [下載 Codex 安裝包](https://0pcn.github.io/Story-Bank/story-bank-codex.zip)，完整解壓縮。Windows 雙擊 `Install.cmd`；macOS 雙擊 `Install.command`。Linux 可以在解壓後的目錄執行 `sh Install.command`。
+3. 依 Codex 提示，在瀏覽器用故事庫擁有者的 Google 帳號授權。如終端機只顯示授權網址，點開該網址。
+4. 在工作專案開啟新的互動式 Codex 對話。完成一段工作後說「把這次工作記到 Story Bank」，核對草稿後回覆「確認」。
 
-```sh
-claude mcp add --transport http --scope user story-bank https://YOUR-WORKER.workers.dev/mcp
-```
+安裝程式會將 skill 複製到使用者的 `~/.agents/skills/story-bank/`，並設定正式 MCP。重跑會更新 skill 並重新登入。若同名 MCP 指向其他網址或已停用，安裝程式會停下來保留現有設定。
 
-Claude Code 內以 /mcp 完成登入。將 skills/story-bank 整個資料夾複製到使用者的 ~/.agents/skills/（Codex）或 ~/.claude/skills/（Claude Code）。重新開啟對話，說「用 Story Bank 查詢我的故事」測試連線。登入憑證由 Agent 管理。
+Claude Code 可執行 `claude mcp add --transport http --scope user story-bank https://story-bank.story-bank.workers.dev/mcp`，在 Claude Code 內以 `/mcp` 完成登入，並將 `skills/story-bank` 複製到 `~/.claude/skills/`。
 
 ## 定時送審
 

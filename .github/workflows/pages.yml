@@ -20,6 +20,8 @@ jobs:
       - run: npm run build
         env:
           VITE_MCP_URL: https://story-bank.story-bank.workers.dev/mcp
+      - name: Package Codex installer
+        run: zip -j dist/story-bank-codex.zip installer/Install.cmd installer/Install.command skills/story-bank/SKILL.md
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
