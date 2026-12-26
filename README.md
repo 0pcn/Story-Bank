@@ -2,6 +2,10 @@
 
 在 Codex 或 Claude Code 的開發對話說「把這次工作記到 Story Bank」。Agent 查重、提交草稿並呈現內容。回覆「確認」後，指定版本會成為正式故事。網頁也能修改、略過、確認與搜尋。單人故事庫，所有入口共用 Cloudflare Worker 的 MCP 和 D1。
 
+## Repository 結構
+
+同一份 main 分支管理 web/ 的 HTML 前端、src/ 的 MCP Worker 與 Google 登入、migrations/ 的 D1 SQLite 結構，以及 skills/ 與 scripts/ 的 Agent 工作流程。正式故事由 D1 保存。GitHub Pages 的 gh-pages 分支只收錄建置後的靜態檔。
+
 ## 本機試用
 
 使用 Node 22.12 以上的 22.x，在本目錄執行：
@@ -35,7 +39,7 @@ npx wrangler secret put OWNER_EMAIL
 
 ## GitHub Pages 和公司電腦
 
-將本目錄作為 GitHub repository 根目錄。在 Settings → Pages 選 GitHub Actions，設定 repository variable `VITE_MCP_URL` 為完整的 Worker MCP 網址。在 Actions 手動執行 Publish Story Bank web。前端只發布 dist 裡的靜態資產。
+目前網站從 gh-pages 分支根目錄發布。若改用本 repo 的手動部署工作流程，請在 Settings → Pages 選 GitHub Actions，設定 repository variable `VITE_MCP_URL` 為完整的 Worker MCP 網址。在 Actions 手動執行 Publish Story Bank web。前端只發布 dist 裡的靜態資產。
 
 將下列網址換成實際 Worker 網址，在公司電腦終端機擇一執行：
 
