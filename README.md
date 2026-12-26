@@ -4,7 +4,7 @@
 
 ## Repository 結構
 
-同一份 main 分支管理 web/ 的 HTML 前端、src/ 的 MCP Worker 與 Google 登入、migrations/ 的 D1 SQLite 結構，以及 skills/ 與 scripts/ 的 Agent 工作流程。正式故事由 D1 保存。GitHub Pages 的 gh-pages 分支只收錄建置後的靜態檔。
+同一份 main 分支管理 web/ 的 HTML 前端、src/ 的 MCP Worker 與 Google 登入、migrations/ 的 D1 SQLite 結構，以及 skills/ 與 scripts/ 的 Agent 工作流程。正式故事由 D1 保存。GitHub Pages 透過 Actions 發布建置後的靜態檔。
 
 ## 本機試用
 
@@ -39,7 +39,7 @@ npx wrangler secret put OWNER_EMAIL
 
 ## GitHub Pages 和公司電腦
 
-目前網站從 gh-pages 分支根目錄發布。若改用本 repo 的手動部署工作流程，請在 Settings → Pages 選 GitHub Actions，設定 repository variable `VITE_MCP_URL` 為完整的 Worker MCP 網址。在 Actions 手動執行 Publish Story Bank web。前端只發布 dist 裡的靜態資產。
+推送到 `main` 後，GitHub Actions 會平行執行兩項部署。Pages 工作建置前端並發布 `dist/`。Worker 工作使用 repository secret `CLOUDFLARE_API_TOKEN` 套用 D1 migrations，成功後部署 MCP Worker。也可以在 Actions 選擇「Deploy Story Bank Pages and Worker」手動執行。
 
 將下列網址換成實際 Worker 網址，在公司電腦終端機擇一執行：
 

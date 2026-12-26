@@ -1,4 +1,4 @@
-name: Publish Story Bank web
+name: Deploy Story Bank Pages and Worker
 on:
   push:
     branches: [main]
