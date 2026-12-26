@@ -54,10 +54,8 @@ Claude Code 可執行 `claude mcp add --transport http --scope user story-bank h
 
 ## 定時送審
 
-公司端有可用的 Codex CLI、已登入 MCP 且允許非互動呼叫時，可由作業系統的排程器每天執行以下指令。使用絕對路徑並讓排程的 PATH 包含 node、git、codex：
+Windows 和 macOS 的一鍵安裝程式會設定每日排程。請先在公司電腦安裝 Node.js 18 以上、Git 和已登入的 Codex CLI。完成 Google 授權後，輸入允許整理的 Git 專案路徑、作者信箱和本機時間（預設每天 18:00）。安裝程式會先實測非互動 MCP 連線，成功後才註冊排程。重跑可更改設定。
 
-```sh
-node /path/to/story-bank/scripts/scheduled-draft.mjs /path/to/approved-repo you@example.com
-```
+登入電腦且可以連網時，排程從指定專案目前分支讀取最近 24 小時內符合作者的提交標題，查重後最多送一份草稿。沒有符合的提交便跳過。超過 24 小時的離線期間可能漏收。排程使用獨立的 Codex 呼叫設定，只開放查詢與提交草稿。到網頁「待審草稿」確認後才會成為正式故事。
 
-此來源只選取指定 repository 過去 24 小時內符合作者信箱的提交標題。沒有提交就結束，相同提交集合沿用同一個草稿 ID。跨日遺漏的工作或未提交的決策仍可在原對話手動送審。執行時間、公司工作來源和信箱由使用者設定。Google 登入及雲端資料儲存本身不會啟動模型。
+Windows 可在工作排程器查看或停用 Story Bank Daily Draft。macOS 使用 LaunchAgent com.storybank.daily-draft，執行紀錄在 ~/.story-bank/daily.log 和 error.log。

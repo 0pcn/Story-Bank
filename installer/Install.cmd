@@ -28,6 +28,8 @@ if "%action%"=="add" (
   call codex mcp login story-bank
 )
 if errorlevel 1 goto :failed
+node "%~dp0setup-schedule.mjs"
+if errorlevel 1 goto :failed
 echo Ready. Start a new interactive Codex session in your project.
 pause
 exit /b 0

@@ -25,4 +25,5 @@ if [ "$action" = add ]; then
 else
   codex mcp login story-bank
 fi
+if [ "$(uname -s)" = Darwin ]; then node setup-schedule.mjs; fi
 echo 'Ready. Start a new interactive Codex session in your project.'

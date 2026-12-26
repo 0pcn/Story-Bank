@@ -21,7 +21,7 @@ jobs:
         env:
           VITE_MCP_URL: https://story-bank.story-bank.workers.dev/mcp
       - name: Package Codex installer
-        run: zip -j dist/story-bank-codex.zip installer/Install.cmd installer/Install.command skills/story-bank/SKILL.md
+        run: zip -j dist/story-bank-codex.zip installer/Install.cmd installer/Install.command installer/setup-schedule.mjs scripts/scheduled-draft.mjs skills/story-bank/SKILL.md
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
