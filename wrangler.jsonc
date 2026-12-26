@@ -1,0 +1,8 @@
+{
+  "name": "story-bank",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [{"binding":"DB","database_name":"story-bank"}],
+  "kv_namespaces": [{"binding":"OAUTH_KV"}]
+}
