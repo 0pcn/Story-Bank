@@ -2,7 +2,20 @@
   "name": "story-bank",
   "main": "src/worker.js",
   "compatibility_date": "2026-06-01",
-  "compatibility_flags": ["nodejs_compat"],
-  "d1_databases": [{"binding":"DB","database_name":"story-bank"}],
-  "kv_namespaces": [{"binding":"OAUTH_KV"}]
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "story-bank",
+      "database_id": "d9acfabc-d247-4540-a67d-274d2eb2e77a"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      "id": "8753df348204420281ba9d5c03ccd177"
+    }
+  ]
 }
