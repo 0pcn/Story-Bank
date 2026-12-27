@@ -43,7 +43,11 @@ npx wrangler secret put OWNER_EMAIL
 
 推送到 `main` 後，GitHub Actions 會平行執行兩項部署。Pages 工作建置前端並發布 `dist/`。Worker 工作使用 repository secret `CLOUDFLARE_API_TOKEN` 套用 D1 migrations，成功後部署 MCP Worker。也可以在 Actions 選擇「Deploy Story Bank Pages and Worker」手動執行。
 
-### 公司電腦安裝 Codex 整合
+### 從 Codex 介面安裝外掛
+
+在公司電腦執行 `codex plugin marketplace add 0pcn/Story-Bank --ref main` 加入來源。啟動 Codex CLI，輸入 `/plugins`，在 story-bank-tools 來源選 Story Bank 並安裝。也可以執行 `codex plugin add story-bank@story-bank-tools`。若尚未授權，執行 `codex mcp login story-bank` 完成 Google 登入。在新對話說「用 Story Bank 查詢我的專案」驗證，再於工作對話說「把這次工作記到 Story Bank」。
+
+### 公司電腦安裝 Codex 整合與每日排程
 
 1. 確認公司電腦的終端機可以執行 `codex --version`。
 2. [下載 Codex 安裝包](https://0pcn.github.io/Story-Bank/story-bank-codex.zip)，完整解壓縮。Windows 雙擊 `Install.cmd`；macOS 雙擊 `Install.command`。Linux 可以在解壓後的目錄執行 `sh Install.command`。

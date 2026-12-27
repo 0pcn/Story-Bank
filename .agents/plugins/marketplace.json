@@ -1,0 +1,10 @@
+{
+  "name": "story-bank-tools",
+  "interface": {"displayName": "Story Bank"},
+  "plugins": [{
+    "name": "story-bank",
+    "source": {"source": "local", "path": "./plugins/story-bank"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+    "category": "Productivity"
+  }]
+}
