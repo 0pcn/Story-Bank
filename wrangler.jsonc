@@ -1,5 +1,6 @@
 {
   "name": "story-bank",
+  "build": {"command":"sh scripts/build-worker.sh"},
   "main": "src/worker.js",
   "compatibility_date": "2026-06-01",
   "compatibility_flags": [

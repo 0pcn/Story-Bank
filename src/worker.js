@@ -1,30 +1,16 @@
 import { OAuthProvider, AuthorizationError } from '@cloudflare/workers-oauth-provider';
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
+import { initSync, rpc } from '../rust/pkg/story_bank.js';
+import module from '../rust/pkg/story_bank_bg.wasm';
 import {localLogin,startGoogle,finishGoogle} from './google.js';
-import { operations } from './store.js';
 
-const workflow = '使用本次對話或使用者指定且可處理的摘要。搜尋相關正式故事，核對個人貢獻、決策與成果。缺少的資訊填待補或待驗證。建立待審草稿並向使用者呈現全文與新增／更新提案。只有收到針對該版本的明確確認才能呼叫 review_draft。排程只送審。';
+initSync({module});
 const api = {
   async fetch(request, env, ctx) {
     if (!ctx.auth?.scope.includes('stories')) return new Response('Missing stories scope', {status:403});
-    const server = new McpServer({ name:'story-bank', version:'1.0.0' }, {instructions:workflow});
-    server.registerPrompt('capture_story', {description:'從目前工作內容整理一則待審故事'}, () => ({
-      messages:[{role:'user',content:{type:'text',text:workflow}}]
-    }));
-    for (const [name, op] of Object.entries(operations)) {
-      server.registerTool(name, {description:op.description,inputSchema:op.schema.shape}, async input => {
-        try {
-          const value = await op.run(env.DB, op.schema.parse(input));
-          return {content:[{type:'text',text:JSON.stringify(value)}]};
-        } catch (error) {
-          return {isError:true,content:[{type:'text',text:error.message}]};
-        }
-      });
-    }
-    const transport = new WebStandardStreamableHTTPServerTransport({sessionIdGenerator:undefined,enableJsonResponse:true});
-    await server.connect(transport);
-    return transport.handleRequest(request);
+    if (request.method !== 'POST') return new Response(null,{status:405,headers:{Allow:'POST'}});
+    if (!request.headers.get('content-type')?.includes('application/json')) return new Response(null,{status:415});
+    const output = await rpc(env.DB, await request.text());
+    return output ? new Response(output,{headers:{'Content-Type':'application/json'}}) : new Response(null,{status:202});
   }
 };
 

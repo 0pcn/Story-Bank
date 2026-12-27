@@ -4,9 +4,11 @@
 
 ## Repository 結構
 
-同一份 main 分支管理 web/ 的 HTML 前端、src/ 的 MCP Worker 與 Google 登入、migrations/ 的 D1 SQLite 結構，以及 skills/ 與 scripts/ 的 Agent 工作流程。正式故事由 D1 保存。GitHub Pages 透過 Actions 發布建置後的靜態檔。
+同一份 main 分支管理 web/ 的 Vue 3 與 TypeScript 前端、rust/ 的 MCP JSON-RPC 與 D1 故事邏輯、src/ 的 Cloudflare Worker 入口與 OAuth 整合、migrations/ 的 D1 SQLite 結構，以及 skills/ 與 scripts/ 的 Agent 工作流程。正式故事由 D1 保存。GitHub Pages 透過 Actions 發布建置後的靜態檔。
 
 ## 本機試用
+
+後端使用 Rust stable、wasm32-unknown-unknown 與 wasm-bindgen CLI 0.2.114。先執行 `rustup target add wasm32-unknown-unknown` 和 `cargo install wasm-bindgen-cli --version 0.2.114 --locked`。Wrangler 會在開發和部署時編譯 Rust。
 
 使用 Node 22.12 以上的 22.x，在本目錄執行：
 

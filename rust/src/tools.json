@@ -1,0 +1,226 @@
+[
+  {
+    "name": "list_projects",
+    "description": "List project names with current approved stories or pending drafts.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  {
+    "name": "search_stories",
+    "description": "Search latest confirmed stories. Use before drafting; pass cursor from nextCursor to continue.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "maxLength": 250,
+          "default": ""
+        },
+        "project": {
+          "type": "string",
+          "maxLength": 120,
+          "default": ""
+        },
+        "cursor": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  {
+    "name": "list_drafts",
+    "description": "List pending drafts for review.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "maxLength": 120,
+          "default": ""
+        },
+        "cursor": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  {
+    "name": "submit_draft",
+    "description": "Submit a pending draft. Generate a unique UUID draftId once per submission and reuse it on retry. For updates include the current storyId and baseVersion. Never approves.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "draftId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "storyId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "baseVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "context": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "action": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "decision": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "result": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            }
+          },
+          "required": [
+            "title",
+            "context",
+            "action",
+            "decision",
+            "result"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "draftId",
+        "content"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  {
+    "name": "revise_draft",
+    "description": "Revise an existing pending draft before presenting it again for confirmation.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "draftId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "revision": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "context": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "action": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "decision": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "result": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            }
+          },
+          "required": [
+            "title",
+            "context",
+            "action",
+            "decision",
+            "result"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "draftId",
+        "revision",
+        "content"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  {
+    "name": "review_draft",
+    "description": "Apply only the user’s explicit approval or skip decision for this specific draft. Approve only the revision shown to the user.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "draftId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "revision": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "approved",
+            "skipped"
+          ]
+        }
+      },
+      "required": [
+        "draftId",
+        "revision",
+        "decision"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  }
+]

@@ -7,7 +7,7 @@
     "test": "node scripts/smoke.mjs",
     "dev": "wrangler dev --port 8787",
     "web": "vite web --port 5173",
-    "build": "vite build web --base=./ --outDir ../dist --emptyOutDir && cp project-preview.html dist/project-preview.html",
+    "build": "vue-tsc --noEmit && vite build web --base=./ --outDir ../dist --emptyOutDir && cp project-preview.html dist/project-preview.html",
     "db": "wrangler d1 migrations apply story-bank --local"
   },
   "keywords": [],
@@ -17,10 +17,14 @@
     "@cloudflare/workers-oauth-provider": "^1.5.0",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "jose": "^6.3.1",
+    "vue": "^3.5.48",
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "typescript": "^5.9.3",
     "vite": "^7.3.8",
+    "vue-tsc": "^3.4.5",
     "wrangler": "^4.177.0"
   },
   "type": "module",
