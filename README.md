@@ -45,6 +45,8 @@ npx wrangler secret put OWNER_EMAIL
 
 ### 從 Codex 介面安裝外掛
 
+[開啟 MCP 連線頁](https://0pcn.github.io/Story-Bank/mcp/)，複製安裝提示詞到 Codex。外掛 v1.1 起也能在專案對話說「啟用 Story Bank 每日排程」，不需要另裝 ZIP。
+
 在公司電腦執行 `codex plugin marketplace add 0pcn/Story-Bank --ref main` 加入來源。啟動 Codex CLI，輸入 `/plugins`，在 story-bank-tools 來源選 Story Bank 並安裝。也可以執行 `codex plugin add story-bank@story-bank-tools`。若尚未授權，執行 `codex mcp login story-bank` 完成 Google 登入。在新對話說「用 Story Bank 查詢我的專案」驗證，再於工作對話說「把這次工作記到 Story Bank」。
 
 ### 公司電腦安裝 Codex 整合與每日排程

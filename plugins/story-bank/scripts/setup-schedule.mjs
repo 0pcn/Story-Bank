@@ -7,16 +7,18 @@ import {runAgent} from './scheduled-draft.mjs';
 
 const win = process.platform === 'win32';
 if (!win && process.platform !== 'darwin') throw Error('Daily scheduling supports Windows and macOS.');
+const args = process.argv.slice(2);
+if(args.length && args.length!==3) throw Error("Expected repository, author email and HH:MM.");
 const input = createInterface({input:process.stdin, output:process.stdout});
 let repo, author, time;
 try {
-  const path = (await input.question('Git project folder approved for daily capture: ')).trim().replace(/^"(.*)"$/, '$1');
+  const path = (args[0] ?? await input.question('Git project folder approved for daily capture: ')).trim().replace(/^"(.*)"$/, '$1');
   if (!path) throw Error('Select a repository.');
   repo = execFileSync('git',['-C',path,'rev-parse','--show-toplevel'],{encoding:'utf8'}).trim();
   let email = '';
   try { email = execFileSync('git',['-C',repo,'config','user.email'],{encoding:'utf8'}).trim(); } catch {}
-  author = (await input.question('Git author email ['+email+']: ')).trim() || email;
-  time = (await input.question('Daily local time [18:00]: ')).trim() || '18:00';
+  author = (args[1] ?? await input.question('Git author email ['+email+']: ')).trim() || email;
+  time = (args[2] ?? await input.question('Daily local time [18:00]: ')).trim() || '18:00';
   if (!author || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) throw Error('Expected author email and HH:MM.');
 } finally { input.close(); }
 console.log('Checking unattended Codex and Story Bank OAuth...');
