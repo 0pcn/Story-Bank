@@ -1,5 +1,5 @@
 import {execFileSync} from 'node:child_process';
-import {mkdirSync, copyFileSync, writeFileSync, renameSync} from 'node:fs';
+import {existsSync, readFileSync, mkdirSync, copyFileSync, writeFileSync, renameSync} from 'node:fs';
 import {homedir} from 'node:os';
 import {join} from 'node:path';
 import {createInterface} from 'node:readline/promises';
@@ -8,6 +8,8 @@ import {runAgent} from './scheduled-draft.mjs';
 const win = process.platform === 'win32';
 if (!win && process.platform !== 'darwin') throw Error('Daily scheduling supports Windows and macOS.');
 const args = process.argv.slice(2);
+const orca=args.at(-1)==="--orca";
+if(orca) args.pop();
 if(args.length && args.length!==3) throw Error("Expected repository, author email and HH:MM.");
 const input = createInterface({input:process.stdin, output:process.stdout});
 let repo, author, time;
@@ -27,9 +29,15 @@ if (!calls.includes('list_projects')) throw Error('MCP verification failed.');
 const dir = join(homedir(),'.story-bank');
 mkdirSync(dir,{recursive:true});
 const script = join(dir,'scheduled-draft.mjs');
-copyFileSync(new URL('scheduled-draft.mjs',import.meta.url),script+'.tmp');
-renameSync(script+'.tmp',script);
-writeFileSync(join(dir,'schedule.tmp'),JSON.stringify({repo,author,path:process.env.PATH,codexHome:process.env.CODEX_HOME}),{mode:0o600});
+for(const name of ['orca-capture.mjs','scheduled-draft.mjs']){
+  const dest=join(dir,name);
+  copyFileSync(new URL(name,import.meta.url),dest+'.tmp');
+  renameSync(dest+'.tmp',dest);
+}
+const config=join(dir,'schedule.json');
+const previous=existsSync(config)?JSON.parse(readFileSync(config,'utf8')):{};
+const captureSince=orca?(previous.repo===repo && previous.captureSince || new Date().toISOString()):null;
+writeFileSync(join(dir,'schedule.tmp'),JSON.stringify({repo,author,captureSince,path:process.env.PATH,codexHome:process.env.CODEX_HOME}),{mode:0o600});
 renameSync(join(dir,'schedule.tmp'),join(dir,'schedule.json'));
 if (win) {
   const ps = [

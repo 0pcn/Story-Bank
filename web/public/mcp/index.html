@@ -3,6 +3,6 @@
 <main><a href="../">Story Bank</a><h1>連接 Story Bank MCP</h1>
 <section><h2>從 Codex 安裝</h2><p>在公司電腦開啟 Codex，把這段提示詞貼進對話。</p>
 <pre>幫我安裝 Story Bank 外掛。請執行 codex plugin marketplace add 0pcn/Story-Bank --ref main；若來源已存在，執行 codex plugin marketplace upgrade story-bank-tools。再執行 codex plugin add story-bank@story-bank-tools，並協助我完成 codex mcp login story-bank 的 Google 授權。</pre><button>複製安裝提示詞</button></section>
-<section><h2>啟用每日草稿</h2><p>安裝後，在要記錄的 Git 專案開一個新的 Codex 對話。適用於 Windows 和 macOS。</p><pre>幫我啟用 Story Bank 每日排程。用目前專案和我的 Git 作者信箱，每天 18:00 自動起草，留給我確認。</pre><button>複製啟用提示詞</button></section>
+<section><h2>啟用每日草稿</h2><p>安裝後，在要記錄的 Git 專案開一個新的 Codex 對話。適用於 Windows 和 macOS。</p><pre>幫我啟用 Story Bank 每日排程與 Orca 決策記錄。用目前專案和我的 Git 作者信箱，每天 18:00 自動起草，留給我確認。</pre><button>複製啟用提示詞</button></section>
 <section><h2>其他 MCP 用戶端</h2><p>新增遠端 HTTP MCP 連線，貼上網址，再用已授權的 Google 帳號登入。</p><pre>https://story-bank.story-bank.workers.dev/mcp</pre><button>複製 MCP 網址</button></section><p role="status"></p></main>
 <script>for(const button of document.querySelectorAll('button'))button.onclick=async()=>{const status=document.querySelector('[role=status]');try{await navigator.clipboard.writeText(button.previousElementSibling.textContent);status.textContent='已複製'}catch{status.textContent='請選取上方文字手動複製'}}</script></html>
